@@ -1,0 +1,12 @@
+.filtro-elegante {
+  border: 2.5px solid rgba(110, 182, 241, 0.18); 
+  box-shadow: 0 4px 24px rgba(33, 150, 243, 0.08);
+  background: #f3f2ee;
+  transition: box-shadow 0.2s;
+  border-radius: 10px;
+}
+
+.filtro-elegante:hover {
+  box-shadow: 0 8px 32px rgba(91, 177, 247, 0.15);
+  border-color: #1976d2;
+}

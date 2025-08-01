@@ -1,0 +1,15 @@
+
+<!-- aqui va lo real-->
+<app-header></app-header>
+<app-carrusel [autosDestacados]="autosDestacados"></app-carrusel>
+
+<app-info></app-info>
+<app-buscador
+  [marcas]="marcas"
+  [selectedMarca]="selectedMarca"
+  (aplicarFiltros)="onAplicarFiltros($event)"
+  (limpiarFiltros)="onLimpiarFiltros()"
+></app-buscador>
+
+<app-catalogo [autos]="autosFiltrados"></app-catalogo>
+<app-footer></app-footer>

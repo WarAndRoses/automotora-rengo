@@ -1,0 +1,20 @@
+
+.catalogo-card-img {
+  object-fit: cover;
+  height: 250px;
+  width: 100%;
+}
+
+@media (max-width: 767.98px) {
+
+
+  .catalogo .row > [class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .catalogo .card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

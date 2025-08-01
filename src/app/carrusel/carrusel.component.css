@@ -1,0 +1,38 @@
+.carousel-item {
+  height: 500px;
+  margin: 0 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  align-items: center;
+}
+
+.carousel-center {
+  transform: scale(1.15);
+  z-index: 2;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-side {
+  transform: scale(0.9);
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.card-img-top {
+  object-fit: cover;
+  height: 250px;
+  width: 100%;
+}
+
+@media screen and (max-width: 767.98px) {
+  .carousel-center {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .carousel-item {
+    width: 100% !important;
+    margin: 0 !important;
+    height: auto !important;
+  }
+}

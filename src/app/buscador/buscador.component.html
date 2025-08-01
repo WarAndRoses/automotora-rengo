@@ -1,0 +1,32 @@
+<div class="text-center mb-4" id="filtros">
+  <h2 class="display-3 fw-bold text-primary">Buscar</h2>
+</div>
+
+<div class="container mb-4 filtro-elegante">
+  <div class="p-4 rounded-4 shadow-sm d-flex flex-column flex-md-row flex-wrap justify-content-center align-items-center gap-3">
+    <div class="position-relative w-100 w-md-auto">
+      <div class="dropdown position-relative w-100">
+        <button class="btn btn-light rounded-pill shadow-sm dropdown-toggle w-100 w-md-auto px-4 text-start"
+          type="button" id="dropdownMarca" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-search me-2"></i>
+          {{ selectedMarca?.name || 'Selecciona una marca' }}
+        </button>
+        <ul class="dropdown-menu w-100" aria-labelledby="dropdownMarca">
+          <li *ngFor="let marca of marcas">
+            <a class="dropdown-item" (click)="selectedMarca = marca">{{ marca.name }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+   <div class="d-flex flex-column flex-md-row gap-3 w-100 w-md-auto ms-md-auto">
+      <button class="btn btn-primary rounded-pill px-4 shadow-sm d-flex align-items-center gap-2"
+        (click)="onAplicarFiltros()">
+        <i class="bi bi-filter"></i> Buscar
+      </button>
+      <button class="btn btn-outline-secondary rounded-pill px-4 shadow-sm d-flex align-items-center gap-2"
+        (click)="onLimpiarFiltros()">
+        <i class="bi bi-x-circle"></i> Limpiar
+      </button>
+    </div>
+  </div>
+</div>

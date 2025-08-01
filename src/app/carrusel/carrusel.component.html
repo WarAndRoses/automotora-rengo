@@ -1,0 +1,36 @@
+<!-- segundo componente-->
+  <h3 class="mb-4 text-center display-5 fw-bold text-primary">Ofertas Destacadas</h3>
+<br>
+  <!-- Carrusel para escritorio/tablet (Pantallas grandes) -->
+  <div class="carousel-container d-none d-md-flex justify-content-center align-items-center mt-4" id="ofertas">
+    <div class="carousel-item" *ngFor="let auto of autosVisibles; let i = index"
+      [ngClass]="i === 1 ? 'carousel-center' : 'carousel-side'">
+      <div class="card shadow-sm h-100" style="background-color: #f3f2ee;">
+        <img [src]="auto.imagen_url" class="card-img-top" />
+        <div class="card-body">
+          <h5 class="card-title">{{ auto.marca }} {{ auto.modelo }}</h5>
+          <p class="card-text">{{ auto.descripcion }}</p>
+          <p class="card-text fw-bold text-primary">Precio: ${{ auto.precio | number:'1.0-0':'es-CL' }}</p>
+          <p class="card-text fw-bold text-primary">Pie Minimo: ${{ auto.pie | number:'1.0-0':'es-CL' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrusel para móvil (se vera solo 1 que use todo el ancho de la pantalla ) -->
+  <!-- Carrusel para móvil -->
+<div class="carousel-container d-flex d-md-none justify-content-center align-items-center mt-4">
+  <div class="carousel-item carousel-center">
+    <div class="card shadow-sm h-100 w-100" style="background-color: #f3f2ee;">
+      <img [src]="autosVisibles[0]?.imagen_url" class="card-img-top img-fluid w-100" style="object-fit: cover; height: 200px;" />
+      <div class="card-body">
+        <h5 class="card-title">{{ autosVisibles[0]?.marca }} {{ autosVisibles[0]?.modelo }}</h5>
+        <p class="card-text">{{ autosVisibles[0]?.descripcion }}</p>
+        <p class="card-text fw-bold text-primary">Precio: ${{ autosVisibles[0]?.precio | number:'1.0-0':'es-CL' }}</p>
+        <p class="card-text fw-bold text-primary">Pie mínimo: ${{ autosVisibles[0]?.pie | number:'1.0-0':'es-CL' }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+

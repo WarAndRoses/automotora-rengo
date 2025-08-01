@@ -1,0 +1,67 @@
+<div class="text-center mb-4" id="catalogo">
+    <h2 class="display-3 fw-bold text-primary catalog-title">Catálogo</h2>
+  </div>
+
+
+  <div class="container py-5 catalogo">
+
+    <div class="row g-4">
+     <div *ngFor="let car of autos; let i = index" class="col-12 col-md-6 mb-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden ">
+          <img *ngIf="car.imagen_url" [src]="car.imagen_url" alt="Imagen del auto" class="catalogo-card-img img-fluid"
+            style="height: 250px; width: 100%; object-fit: cover; object-position: center; cursor: pointer;"
+            data-bs-toggle="modal" [attr.data-bs-target]="'#imagenModal' + i" (click)="onImageClick(i)">
+
+          <!-- Modal para que las imagenes se ven grandes al darle click-->
+          <div class="modal fade" id="imagenModal{{i}}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+              <div class="modal-content bg-dark border-0">
+                <div class="modal-body p-0">
+                  <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3"
+                    data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                  <img [src]="car.imagen_url" class="w-100" style="max-height: 80vh; object-fit: contain;" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold text-dark mb-3">{{ car.marca }} - {{ car.modelo }}</h5>
+            <p class="card-text text-secondary mb-3">
+              <strong>Año:</strong> {{ car.anio }}<br>
+              <strong>Precio:</strong> ${{ car.precio | number:'1.0-0':'es-CL' }}
+              <br>
+              <strong>Pie Mínimo:</strong> ${{ car.pie | number:'1.0-0':'es-CL' }}
+            </p>
+
+            <div class="mb-2">
+              <p *ngIf="showDescription[i]" class="text-muted">
+                <strong>Descripción:</strong> {{ car.descripcion }}
+              </p>
+              <a href="javascript:void(0)" (click)="toggleDescription(i)"
+                class="text-decoration-none text-primary fw-semibold">
+                {{ showDescription[i] ? 'Ver menos' : 'Ver más' }}
+              </a>
+
+
+             
+  <div class="d-flex justify-content-end">
+  <a 
+    [href]="'https://wa.me/56953187443?text=' + encodeURIComponent('Hola, estoy interesado en el ' + car.marca + ' ' + car.modelo)"
+    target="_blank"
+    class="btn btn-success btn-sm d-inline-flex align-items-center gap-2"
+  >
+    <i class="bi bi-whatsapp"></i> WhatsApp
+  </a>
+</div>
+
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
